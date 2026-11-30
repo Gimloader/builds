@@ -1,0 +1,222 @@
+/**
+ * @name MapData
+ * @description Allows plugins to store and retrieve data from a creative map
+ * @author Gimloader Official
+ * @version 1.0.0
+ * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/libraries/MapData.js
+ * @webpage https://gimloader.github.io/libraries/MapData
+ * @gamemode 2d
+ * @isLibrary true
+ * @signature oJttQ01hmRIwN83uAP95e9xdELLYz6awSHK4JTX4s1nohV/qVKLy+uSTpaCNVtiF3gBfa9u7PuXS5NWUP7BfAQ==
+ */
+
+// libraries/MapData/src/index.ts
+var deviceId = "GimloaderMapDataStore";
+var listeners = {};
+var state = {};
+var initialStateLoaded = false;
+var gridId = null;
+var gridIdReadyRes;
+var gridIdReady = new Promise((res) => gridIdReadyRes = res);
+api.net.onLoad(() => {
+  const codeGrids = api.net.colyseus.state.world.devices.codeGrids;
+  let stopItemsRemove;
+  let stopItemsAdd;
+  let stopListen;
+  const stopDeviceRemove = codeGrids.onRemove((_, id) => {
+    if (id !== deviceId) return;
+    gridId = null;
+    gridIdReady = new Promise((res) => gridIdReadyRes = res);
+    stopItemsAdd?.();
+    stopItemsRemove?.();
+    stopListen?.();
+  });
+  const stopDeviceAdd = codeGrids.onAdd((device, id) => {
+    if (id !== deviceId) return;
+    gridId = getEarliestGridId();
+    if (gridId) {
+      stopListen = device.items.get(gridId).listen("json", onJsonChange);
+      gridIdReadyRes?.();
+    }
+    stopItemsRemove = device.items.onRemove((_, id2) => {
+      if (id2 !== gridId) return;
+      stopListen?.();
+      gridId = getEarliestGridId();
+      if (gridId) {
+        stopListen = device.items.get(gridId).listen("json", onJsonChange);
+      } else {
+        gridIdReady = new Promise((res) => gridIdReadyRes = res);
+      }
+    });
+    stopItemsAdd = device.items.onAdd((grid, id2) => {
+      if (gridId) return;
+      gridId = id2;
+      gridIdReadyRes?.();
+      stopListen?.();
+      stopListen = grid.listen("json", onJsonChange);
+    }, false);
+  });
+  api.onStop(stopDeviceRemove, stopDeviceAdd, () => stopItemsRemove?.(), () => stopItemsAdd?.(), () => stopListen?.());
+});
+function getEarliestGridId() {
+  const device = api.net.colyseus.state.world.devices.codeGrids.get(deviceId);
+  if (!device || device.items.size === 0) return null;
+  let earliestCreated = Infinity;
+  let earliestGridId = "";
+  for (const [id, grid] of device.items.entries()) {
+    if (grid.createdAt < earliestCreated) {
+      earliestCreated = grid.createdAt;
+      earliestGridId = id;
+    }
+  }
+  return earliestGridId;
+}
+function onJsonChange(json) {
+  if (!json) return;
+  try {
+    const parsed = JSON.parse(json);
+    const jsonState = parsed?.blocks?.blocks?.[0]?.state;
+    if (!jsonState) return;
+    if (initialStateLoaded) {
+      for (const id in listeners) {
+        for (const key in listeners[id]) {
+          if (JSON.stringify(state[id]?.[key]) === JSON.stringify(jsonState[id]?.[key])) continue;
+          for (const listener of listeners[id][key]) listener.callback(jsonState[id]?.[key]);
+        }
+      }
+    } else {
+      initialStateLoaded = true;
+      for (const id in listeners) {
+        for (const key in listeners[id]) {
+          for (const listener of listeners[id][key]) {
+            if (listener.initial) listener.callback(jsonState[id]?.[key]);
+          }
+        }
+      }
+    }
+    state = jsonState;
+  } catch {
+    api.logger.error("Failed to code grid JSON:", json);
+  }
+}
+var MapData = class {
+  #id;
+  constructor(id) {
+    this.#id = id;
+  }
+  get initialized() {
+    return initialStateLoaded;
+  }
+  get canUpdate() {
+    const permissions = api.stores.characters.characters.get(api.stores.network.authId)?.permissions;
+    if (!permissions) return false;
+    return permissions.adding && permissions.manageCodeGrids;
+  }
+  getValue(key, defaultValue) {
+    return state[this.#id]?.[key] ?? defaultValue;
+  }
+  setValue(key, value) {
+    if (!this.canUpdate) throw new Error("Missing permissions to set value");
+    state[this.#id] ??= {};
+    state[this.#id][key] = value;
+    updateData();
+  }
+  deleteValue(key) {
+    if (!this.canUpdate) throw new Error("Missing permissions to delete value");
+    if (!state[this.#id]) return;
+    delete state[this.#id][key];
+    updateData();
+  }
+  listen(key, callback, initial) {
+    listeners[this.#id] ??= {};
+    listeners[this.#id][key] ??= [];
+    const listener = { callback, initial };
+    listeners[this.#id][key].push(listener);
+    if (initial && initialStateLoaded) {
+      callback(state[this.#id]?.[key]);
+    }
+    return () => {
+      const index = listeners[this.#id]?.[key]?.indexOf(listener);
+      if (index && index !== -1) listeners[this.#id][key].splice(index, 1);
+    };
+  }
+  destroy() {
+    delete listeners[this.#id];
+  }
+};
+var creatingGrid = false;
+async function updateData() {
+  if (!gridId) {
+    if (!creatingGrid) {
+      creatingGrid = true;
+      confirmDeviceCreated();
+      api.net.colyseus.send("CREATE_CODE_GRID", {
+        deviceId,
+        triggerType: "WHEN_TRIGGERED",
+        triggerValue: ""
+      });
+    }
+    await gridIdReady;
+  }
+  if (!gridId) {
+    api.logger.error("Grid ID not available somehow");
+    return;
+  }
+  api.net.colyseus.send("JOIN_CODE_GRID", {
+    deviceId,
+    gridId
+  });
+  api.net.colyseus.send("SET_CODE_GRID_JSON", {
+    json: JSON.stringify({
+      blocks: {
+        languageVersion: 0,
+        blocks: [
+          {
+            state,
+            type: "math_number",
+            id: "block",
+            x: 0,
+            y: 0,
+            fields: {
+              NUM: 0
+            }
+          }
+        ]
+      }
+    }),
+    deviceId,
+    gridId
+  });
+  api.net.colyseus.send("LEAVE_CODE_GRID", {
+    deviceId,
+    gridId
+  });
+}
+var devicePlaced = false;
+function confirmDeviceCreated() {
+  if (devicePlaced) return;
+  if (api.stores.phaser.scene.worldManager.devices.getDeviceById(deviceId)) return;
+  devicePlaced = true;
+  api.net.colyseus.send("PLACE_DEVICE", {
+    id: deviceId,
+    deviceTypeId: "trigger",
+    options: JSON.stringify({
+      channelToTrigger: "",
+      triggerWhenReceivingOnChannel: "",
+      visibleInGame: false,
+      team: "__ANY_TEAM__",
+      scope: "global",
+      allowedModeType: "all",
+      activeOnGameStart: true,
+      activateChannel: "",
+      deactivateChannel: "",
+      activeScope: "global",
+      triggeredByPlayerCollision: false
+    }),
+    x: 32e3,
+    y: 32e3
+  });
+}
+export {
+  MapData as default
+};
