@@ -2,12 +2,12 @@
  * @name MapData
  * @description Allows plugins to store and retrieve data from a creative map
  * @author Gimloader Official
- * @version 1.0.0
+ * @version 1.0.1
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/libraries/MapData.js
  * @webpage https://gimloader.github.io/libraries/MapData
  * @gamemode 2d
  * @isLibrary true
- * @signature oJttQ01hmRIwN83uAP95e9xdELLYz6awSHK4JTX4s1nohV/qVKLy+uSTpaCNVtiF3gBfa9u7PuXS5NWUP7BfAQ==
+ * @signature 1mhrGj8AYfNaLAwthl3BCK+ftgo0trv8HCEh9yHtoy1aqsDSPubTNHiFTVhwMXRXb3GC4hiRuBoilD0czsQ4AQ==
  */
 
 // libraries/MapData/src/index.ts
@@ -71,13 +71,14 @@ function getEarliestGridId() {
   }
   return earliestGridId;
 }
+var createdGrid = false;
 function onJsonChange(json) {
   if (!json) return;
   try {
     const parsed = JSON.parse(json);
     const jsonState = parsed?.blocks?.blocks?.[0]?.state;
     if (!jsonState) return;
-    if (initialStateLoaded) {
+    if (initialStateLoaded || createdGrid) {
       for (const id in listeners) {
         for (const key in listeners[id]) {
           if (JSON.stringify(state[id]?.[key]) === JSON.stringify(jsonState[id]?.[key])) continue;
@@ -144,18 +145,18 @@ var MapData = class {
     delete listeners[this.#id];
   }
 };
-var creatingGrid = false;
+var updating = false;
 async function updateData() {
+  if (updating) return;
+  updating = true;
   if (!gridId) {
-    if (!creatingGrid) {
-      creatingGrid = true;
-      confirmDeviceCreated();
-      api.net.colyseus.send("CREATE_CODE_GRID", {
-        deviceId,
-        triggerType: "WHEN_TRIGGERED",
-        triggerValue: ""
-      });
-    }
+    createdGrid = true;
+    confirmDeviceCreated();
+    api.net.colyseus.send("CREATE_CODE_GRID", {
+      deviceId,
+      triggerType: "WHEN_TRIGGERED",
+      triggerValue: ""
+    });
     await gridIdReady;
   }
   if (!gridId) {
@@ -191,6 +192,7 @@ async function updateData() {
     deviceId,
     gridId
   });
+  updating = false;
 }
 var devicePlaced = false;
 function confirmDeviceCreated() {
