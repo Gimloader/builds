@@ -2,12 +2,13 @@
  * @name CreativeTools
  * @description Adds various quality of life improvements to the Creative editor
  * @author Gimloader Official
- * @version 0.8.0
+ * @version 0.8.1
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/CreativeTools.js
  * @webpage https://gimloader.github.io/plugins/CreativeTools
  * @reloadRequired ingame
  * @gamemode creative
- * @signature xuZQVpEPlZeS3RLG1TQEjbw7w2YkYmx4KZqQ/A7hQDZhMGUpZaTeT4imC6DWDU7Dep5cDifOQvzOLjjUMtvmDg==
+ * @changelog [0.8.1] Added option to hide certain types of devices
+ * @signature v5625H2JQaHvsRhwiMtuAiQGpgXUkga5AwENzM/tf4qQ2vVx7diXxbvSqsYsW9KjPLiwLdzw4N/5tSz3AiVJCA==
  */
 
 // inject-css:plugins/CreativeTools/src/styles.css
@@ -18,8 +19,8 @@ api.UI.addStyles(`.border-inside-white > * {
 
 // plugins/CreativeTools/src/tools/eraserSize.ts
 api.rewriter.addParseHook("App", (code) => {
-  const index = code.indexOf("Eraser Size:");
-  if (index === -1) return code;
+  const index2 = code.indexOf("Eraser Size:");
+  if (index2 === -1) return code;
   return code.replace("Array.from([,,,]", "Array.from([,,,,,,]");
 });
 
@@ -51,8 +52,8 @@ function readFile(accept) {
 }
 async function readJsonFile() {
   const file = await readFile(".json");
-  const text = await file.text();
-  return JSON.parse(text);
+  const text2 = await file.text();
+  return JSON.parse(text2);
 }
 
 // plugins/CreativeTools/src/util.ts
@@ -296,8 +297,8 @@ var draggingDevice = null;
 api.rewriter.exposeVar("App-", {
   check: "Move To Primary Layer",
   find: /DevicesUnderCharacters\)\)}\),\w{1,3}},(\w{1,3})=/,
-  callback: (component) => {
-    api.patcher.afterReact(component.type, (_, args, returnVal) => {
+  callback: (component2) => {
+    api.patcher.afterReact(component2.type, (_, args, returnVal) => {
       const buttons = returnVal.props.children[1].props.children;
       const newButton = api.React.cloneElement(buttons[0]);
       const newIcon = api.React.cloneElement(newButton.props.icon);
@@ -322,8 +323,8 @@ api.rewriter.exposeVar("App-", {
 api.rewriter.exposeVar("App-", {
   check: "Move To Primary Layer",
   find: /},(\w{1,3})=\w{1,3}=>{let{token:{/,
-  callback: (component) => {
-    api.patcher.afterReact(component, (_, args, returnVal) => {
+  callback: (component2) => {
+    api.patcher.afterReact(component2, (_, args, returnVal) => {
       const children = returnVal.props.children;
       if (children?.[2]?.props?.style?.borderRadius !== 6) return;
       let layer = "DevicesAboveCharacters";
@@ -437,30 +438,54 @@ var unmount = /* @__PURE__ */ (() => api.svelte_5_43_0.Index.unmount)();
 var append = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.append)();
 var append_styles = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.append_styles)();
 var child = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.child)();
+var comment = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.comment)();
+var component = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.component)();
+var delegate = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.delegate)();
+var each = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.each)();
 var first_child = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.first_child)();
 var from_html = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.from_html)();
+var get = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.get)();
+var index = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.index)();
 var next = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.next)();
 var pop = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.pop)();
 var proxy = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.proxy)();
 var push = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.push)();
 var reset = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.reset)();
+var set_text = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.set_text)();
 var sibling = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.sibling)();
 var snapshot = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.snapshot)();
+var template_effect = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.template_effect)();
+var text = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.text)();
+var if_export = /* @__PURE__ */ (() => api.svelte_5_43_0.Client.if)();
 
 // plugins/CreativeTools/src/ui/HideOptions.svelte
-var root = from_html(`<div class="svelte-1m5dm4o"><!> Hide Above Layer</div> <div class="svelte-1m5dm4o"><!> Hide Primary Layer</div> <div class="svelte-1m5dm4o"><!> Hide Below Layer</div>`, 1);
+var root_1 = from_html(`<button class="device-button svelte-1m5dm4o"> <span class="svelte-1m5dm4o">x</span></button>`);
+var root_3 = from_html(`<button class="add-device svelte-1m5dm4o">+</button>`);
+var root_2 = from_html(`<!> <!>`, 1);
+var root = from_html(`<div class="layer-control svelte-1m5dm4o"><!> Hide Above Layer</div> <div class="layer-control svelte-1m5dm4o"><!> Hide Primary Layer</div> <div class="layer-control svelte-1m5dm4o"><!> Hide Below Layer</div> <div>Hide Types of Devices: <div class="device-display svelte-1m5dm4o"><!> <!></div></div>`, 1);
 var $$css = {
   hash: "svelte-1m5dm4o",
-  code: "div.svelte-1m5dm4o {display:flex;align-items:center;gap:10px;}"
+  code: ".layer-control.svelte-1m5dm4o {display:flex;align-items:center;gap:10px;}.device-display.svelte-1m5dm4o {display:flex;align-items:center;gap:4px;flex-wrap:wrap;}.device-button.svelte-1m5dm4o {background-color:var(--input);border-radius:999px;padding:2px 8px;display:flex;align-items:center;font-size:12px;gap:8px;}.device-button.svelte-1m5dm4o > span:where(.svelte-1m5dm4o) {font-size:10px;}.add-device.svelte-1m5dm4o {background-color:var(--input);border-radius:999px;width:20px;height:20px;display:flex;align-items:center;justify-content:center;}"
 };
 function HideOptions($$anchor, $$props) {
   push($$props, true);
   append_styles($$anchor, $$css);
-  const Switch = api.Components.Switch;
+  const { Switch, DropdownMenu } = api.Components;
+  const deviceIds = api.stores.worldOptions.deviceOptions.map((d) => d.id);
+  const deviceNames = Object.fromEntries(api.stores.worldOptions.deviceOptions.map((d) => [d.id, d.name]));
   let itemState = proxy($$props.hideState);
-  const onSwitchChange = () => {
+  function onSwitchChange() {
     $$props.onChange(snapshot(itemState));
-  };
+  }
+  function removeDevice(deviceId) {
+    itemState.hiddenDevices = itemState.hiddenDevices.filter((id) => id !== deviceId);
+    onSwitchChange();
+  }
+  function addDevice(deviceId) {
+    if (itemState.hiddenDevices.includes(deviceId)) return;
+    itemState.hiddenDevices.push(deviceId);
+    onSwitchChange();
+  }
   var fragment = root();
   var div = first_child(fragment);
   var node = child(div);
@@ -501,21 +526,95 @@ function HideOptions($$anchor, $$props) {
   });
   next();
   reset(div_2);
+  var div_3 = sibling(div_2, 2);
+  var div_4 = sibling(child(div_3));
+  var node_3 = child(div_4);
+  each(node_3, 17, () => itemState.hiddenDevices, index, ($$anchor2, deviceId) => {
+    var button = root_1();
+    button.__click = () => removeDevice(get(deviceId));
+    var text2 = child(button);
+    next();
+    reset(button);
+    template_effect(() => set_text(text2, `${deviceNames[get(deviceId)] ?? ""} `));
+    append($$anchor2, button);
+  });
+  var node_4 = sibling(node_3, 2);
+  component(node_4, () => DropdownMenu.Root, ($$anchor2, DropdownMenu_Root) => {
+    DropdownMenu_Root($$anchor2, {
+      children: ($$anchor3, $$slotProps) => {
+        var fragment_1 = root_2();
+        var node_5 = first_child(fragment_1);
+        component(node_5, () => DropdownMenu.Trigger, ($$anchor4, DropdownMenu_Trigger) => {
+          DropdownMenu_Trigger($$anchor4, {
+            children: ($$anchor5, $$slotProps2) => {
+              var button_1 = root_3();
+              append($$anchor5, button_1);
+            },
+            $$slots: { default: true }
+          });
+        });
+        var node_6 = sibling(node_5, 2);
+        component(node_6, () => DropdownMenu.Content, ($$anchor4, DropdownMenu_Content) => {
+          DropdownMenu_Content($$anchor4, {
+            children: ($$anchor5, $$slotProps2) => {
+              var fragment_2 = comment();
+              var node_7 = first_child(fragment_2);
+              each(node_7, 17, () => deviceIds, index, ($$anchor6, deviceId) => {
+                var fragment_3 = comment();
+                var node_8 = first_child(fragment_3);
+                {
+                  var consequent = ($$anchor7) => {
+                    var fragment_4 = comment();
+                    var node_9 = first_child(fragment_4);
+                    component(node_9, () => DropdownMenu.Item, ($$anchor8, DropdownMenu_Item) => {
+                      DropdownMenu_Item($$anchor8, {
+                        onclick: () => addDevice(get(deviceId)),
+                        children: ($$anchor9, $$slotProps3) => {
+                          next();
+                          var text_1 = text();
+                          template_effect(() => set_text(text_1, deviceNames[get(deviceId)]));
+                          append($$anchor9, text_1);
+                        },
+                        $$slots: { default: true }
+                      });
+                    });
+                    append($$anchor7, fragment_4);
+                  };
+                  if_export(node_8, ($$render) => {
+                    if (!itemState.hiddenDevices.includes(get(deviceId))) $$render(consequent);
+                  });
+                }
+                append($$anchor6, fragment_3);
+              });
+              append($$anchor5, fragment_2);
+            },
+            $$slots: { default: true }
+          });
+        });
+        append($$anchor3, fragment_1);
+      },
+      $$slots: { default: true }
+    });
+  });
+  reset(div_4);
+  reset(div_3);
   append($$anchor, fragment);
   pop();
 }
+delegate(["click"]);
 
 // plugins/CreativeTools/src/tools/hider.ts
 var hideState = Object.assign({
   aboveHidden: false,
   primaryHidden: false,
-  belowHidden: false
+  belowHidden: false,
+  hiddenDevices: []
 }, api.storage.getValue("hideState", {}));
 api.rewriter.exposeVar("App-", {
   check: "Eraser (Q)",
   find: /: flex-start;\n`,(\w{1,3})=/,
-  callback: (component) => {
-    api.patcher.afterReact(component.type, (_, __, returnVal) => {
+  callback: (component2) => {
+    api.patcher.afterReact(component2.type, (_, __, returnVal) => {
       try {
         const buttons = returnVal.props.children[0].props.children[0].props.children.props.children;
         const newButton = api.React.cloneElement(buttons[1]);
@@ -578,6 +677,7 @@ function updateDeviceHidden(device) {
   if (device.layers.layer === "DevicesAboveCharacters" && hideState.aboveHidden) shouldHide = true;
   else if (device.layers.layer === "DepthSortedCharactersAndDevices" && hideState.primaryHidden) shouldHide = true;
   else if (device.layers.layer === "DevicesUnderCharacters" && hideState.belowHidden) shouldHide = true;
+  if (hideState.hiddenDevices.includes(device.deviceOption.id)) shouldHide = true;
   if (shouldHide) hideDevice(device);
   else showDevice(device);
 }
@@ -686,9 +786,9 @@ var onDeviceCreated = api.rewriter.createShared("onDeviceCreated", (info) => {
   }
 });
 api.rewriter.addParseHook("PlaceDevice-", (code) => {
-  const index = code.indexOf(".callImmediately&&");
-  if (index === -1) return code;
-  const endIndex = code.indexOf("=>{", index);
+  const index2 = code.indexOf(".callImmediately&&");
+  if (index2 === -1) return code;
+  const endIndex = code.indexOf("=>{", index2);
   const startIndex = code.lastIndexOf("=", endIndex - 1) + 1;
   const argName = code.slice(startIndex, endIndex);
   const insertIndex = endIndex + 3;
@@ -882,9 +982,9 @@ api.net.onLoad(() => {
           if (!tile) continue;
           const id = `${i}_${tileX}_${tileY}`;
           if (selectedTileIds.has(id)) {
-            const index = selectedTiles.findIndex((t) => t.realX === tileX && t.realY === tileY && t.depth === i);
-            if (index !== -1) {
-              selectedTiles.splice(index, 1);
+            const index2 = selectedTiles.findIndex((t) => t.realX === tileX && t.realY === tileY && t.depth === i);
+            if (index2 !== -1) {
+              selectedTiles.splice(index2, 1);
               selectedTileIds.delete(id);
             }
           } else {
@@ -985,16 +1085,16 @@ api.rewriter.addParseHook("App-", (code) => {
   if (secondIndex === -1) return code;
   return wrapCoords(code, secondIndex);
 });
-function wrapCoords(code, index) {
-  const varStart = code.indexOf("forEach((", index) + 9;
+function wrapCoords(code, index2) {
+  const varStart = code.indexOf("forEach((", index2) + 9;
   const varEnd = code.indexOf(",", varStart);
   const varName = code.slice(varStart, varEnd);
-  const start1 = code.indexOf(":", code.indexOf(".x", index)) + 1;
+  const start1 = code.indexOf(":", code.indexOf(".x", index2)) + 1;
   const end1 = code.indexOf(",", start1);
-  const index2 = code.indexOf(":", end1) + 1;
-  const end2 = code.indexOf(";", index2);
+  const index22 = code.indexOf(":", end1) + 1;
+  const end2 = code.indexOf(";", index22);
   const safeRound = `(${roundDeviceMovement}??((_,__,x)=>x))`;
-  return code.slice(0, start1) + `${safeRound}(${varName},"x",` + code.slice(start1, end1) + ")" + code.slice(end1, index2) + `${safeRound}(${varName},"y",` + code.slice(index2, end2) + ")" + code.slice(end2);
+  return code.slice(0, start1) + `${safeRound}(${varName},"x",` + code.slice(start1, end1) + ")" + code.slice(end1, index22) + `${safeRound}(${varName},"y",` + code.slice(index22, end2) + ")" + code.slice(end2);
 }
 var onActionStart = api.rewriter.createShared("onActionStart", startTerrainAction);
 var onPlace = api.rewriter.createShared("onPlace", () => {
@@ -1060,24 +1160,24 @@ var onDeleteSelection = api.rewriter.createShared("onDeleteSelection", () => {
   clearTerrainSelection();
 });
 api.rewriter.addParseHook("Device-", (code) => {
-  const index = code.indexOf("setShiftParams(),");
-  if (index === -1) return code;
-  const insertIndex = index + 17;
-  const endIndex = code.indexOf("},", index);
+  const index2 = code.indexOf("setShiftParams(),");
+  if (index2 === -1) return code;
+  const insertIndex = index2 + 17;
+  const endIndex = code.indexOf("},", index2);
   const startIndex = code.lastIndexOf(":", endIndex) + 1;
   const varName = code.slice(startIndex, endIndex);
   return code.slice(0, insertIndex) + `${onActionStart}?.(${varName}),` + code.slice(insertIndex);
 });
 api.rewriter.addParseHook("App", (code) => {
-  const index = code.indexOf("()}).canCopy");
-  if (index === -1) return code;
-  const insertIndex = code.lastIndexOf("isListeningForInput)return;", index) + 27;
+  const index2 = code.indexOf("()}).canCopy");
+  if (index2 === -1) return code;
+  const insertIndex = code.lastIndexOf("isListeningForInput)return;", index2) + 27;
   return code.slice(0, insertIndex) + `${onPlace}?.();` + code.slice(insertIndex);
 });
 api.rewriter.addParseHook("App", (code) => {
-  const index = code.indexOf("Are you sure you want to delete your selection?");
-  if (index === -1) return code;
-  const insertIndex = code.indexOf("onOk:()=>{", index) + 10;
+  const index2 = code.indexOf("Are you sure you want to delete your selection?");
+  if (index2 === -1) return code;
+  const insertIndex = code.indexOf("onOk:()=>{", index2) + 10;
   return code.slice(0, insertIndex) + `${onDeleteSelection}?.();` + code.slice(insertIndex);
 });
 var onCancel = api.rewriter.createShared("onCancel", () => {
@@ -1093,9 +1193,9 @@ var onCancel = api.rewriter.createShared("onCancel", () => {
   movingTiles.length = 0;
 });
 api.rewriter.addParseHook("App", (code) => {
-  const index = code.indexOf("fireImmediately:!0}),[]),");
-  if (index === -1) return code;
-  const insertIndex = code.indexOf(".none),", index) + 7;
+  const index2 = code.indexOf("fireImmediately:!0}),[]),");
+  if (index2 === -1) return code;
+  const insertIndex = code.indexOf(".none),", index2) + 7;
   return code.slice(0, insertIndex) + `${onCancel}?.();` + code.slice(insertIndex);
 });
 api.rewriter.exposeVar("setCurrentAction-", {
