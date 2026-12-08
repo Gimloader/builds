@@ -2,13 +2,14 @@
  * @name CreativeTools
  * @description Adds various quality of life improvements to the Creative editor
  * @author Gimloader Official
- * @version 0.8.1
+ * @version 0.8.2
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/CreativeTools.js
  * @webpage https://gimloader.github.io/plugins/CreativeTools
  * @reloadRequired ingame
  * @gamemode creative
+ * @changelog [0.8.2] Fixed hidden devices being selectable
  * @changelog [0.8.1] Added option to hide certain types of devices
- * @signature v5625H2JQaHvsRhwiMtuAiQGpgXUkga5AwENzM/tf4qQ2vVx7diXxbvSqsYsW9KjPLiwLdzw4N/5tSz3AiVJCA==
+ * @signature lpTfk1X2DV6otUznLSXyssaG2lQ08g41u6xmj10Q7kl1r6ybNxRe53fH6WYsUBISdf9u5fMIP/9MrBV3PLrXDg==
  */
 
 // inject-css:plugins/CreativeTools/src/styles.css
@@ -667,18 +668,20 @@ api.net.onLoad(() => {
   });
   applyHideState();
 });
+function isDeviceHidden(device) {
+  if (device.layers.layer === "DevicesAboveCharacters" && hideState.aboveHidden) return true;
+  if (device.layers.layer === "DepthSortedCharactersAndDevices" && hideState.primaryHidden) return true;
+  if (device.layers.layer === "DevicesUnderCharacters" && hideState.belowHidden) return true;
+  if (hideState.hiddenDevices.includes(device.deviceOption.id)) return true;
+  return false;
+}
 function applyHideState() {
   for (const device of api.stores.phaser.scene.worldManager.devices.allDevices) {
     updateDeviceHidden(device);
   }
 }
 function updateDeviceHidden(device) {
-  let shouldHide = false;
-  if (device.layers.layer === "DevicesAboveCharacters" && hideState.aboveHidden) shouldHide = true;
-  else if (device.layers.layer === "DepthSortedCharactersAndDevices" && hideState.primaryHidden) shouldHide = true;
-  else if (device.layers.layer === "DevicesUnderCharacters" && hideState.belowHidden) shouldHide = true;
-  if (hideState.hiddenDevices.includes(device.deviceOption.id)) shouldHide = true;
-  if (shouldHide) hideDevice(device);
+  if (isDeviceHidden(device)) hideDevice(device);
   else showDevice(device);
 }
 function hideDevice(device) {
@@ -960,6 +963,11 @@ api.net.onLoad(() => {
     currentlySelectedTiles.length = 0;
   });
   api.patcher.before(multiselect, "updateSelectedDevicesOverlay", () => {
+    for (let i = multiselect.currentlySelectedDevices.length - 1; i >= 0; i--) {
+      if (isDeviceHidden(multiselect.currentlySelectedDevices[i])) {
+        multiselect.currentlySelectedDevices.splice(i, 1);
+      }
+    }
     if (multiselectMode === "devices") return;
     if (multiselect.selectedDevices.length + multiselect.currentlySelectedDevices.length + selectedTiles.length + currentlySelectedTiles.length > 0) {
       const deviceBoxes = multiselect.selectedDevices.map((o) => o.boundingBox.getBoundingBox());
