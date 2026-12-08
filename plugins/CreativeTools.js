@@ -2,14 +2,15 @@
  * @name CreativeTools
  * @description Adds various quality of life improvements to the Creative editor
  * @author Gimloader Official
- * @version 0.8.2
+ * @version 0.9.0
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/CreativeTools.js
  * @webpage https://gimloader.github.io/plugins/CreativeTools
  * @reloadRequired ingame
  * @gamemode creative
+ * @changelog [0.9.0] Added option to duplicate custom shapes
  * @changelog [0.8.2] Fixed hidden devices being selectable
  * @changelog [0.8.1] Added option to hide certain types of devices
- * @signature lpTfk1X2DV6otUznLSXyssaG2lQ08g41u6xmj10Q7kl1r6ybNxRe53fH6WYsUBISdf9u5fMIP/9MrBV3PLrXDg==
+ * @signature 5duhd1ULrizcM4651ArMLGNKiDCyzJj7z0WEtrHSZSEh+HHH5BOQzeUIXhdr4AZhmAUET2M+bWjI6Nnw7iwuAA==
  */
 
 // inject-css:plugins/CreativeTools/src/styles.css
@@ -102,6 +103,14 @@ function safeParse(json, defaultVal) {
   } catch {
     return defaultVal;
   }
+}
+var chars = "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict";
+function nanoId() {
+  let id = "";
+  for (let i = 0; i < 21; i++) {
+    id += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return id;
 }
 
 // plugins/CreativeTools/src/tools/import.ts
@@ -693,6 +702,41 @@ function showDevice(device) {
   device.shadows.show();
   device.parts.forceShow();
   device.colliders.showDebug();
+}
+
+// plugins/CreativeTools/src/tools/customshapes.ts
+api.rewriter.exposeVar("App-", {
+  check: "world:{customAssets:{customAssets",
+  find: /\(\)},{useToken:\w{1,3}}=\w{1,3},(\w{1,3})=/,
+  callback: (component2) => {
+    api.patcher.afterReact(component2.type, (_, args, returnVal) => {
+      const menu = returnVal.props.children.props.children[1].props.children.props;
+      const overlay = menu.overlay;
+      returnVal.props.style = { overflow: "visible" };
+      menu.overlay = function() {
+        const result = overlay.apply(this, arguments);
+        const newChild = api.React.cloneElement(result.props.children);
+        newChild.props.children = "Duplicate shape";
+        newChild.props.onClick = (e) => {
+          e.domEvent.stopPropagation();
+          duplicateShape(args[0].id);
+        };
+        result.props.children = [newChild, result.props.children];
+        return result;
+      };
+    });
+  }
+});
+function duplicateShape(id) {
+  const shape = api.stores.world.customAssets.customAssets.get(id);
+  if (!shape) return;
+  api.net.colyseus.send("ADD_CUSTOM_ASSET", {
+    id: nanoId(),
+    data: JSON.stringify(shape.data),
+    icon: shape.icon,
+    name: shape.name + " (copy)",
+    optionId: shape.optionId
+  });
 }
 
 // plugins/CreativeTools/src/settings.ts
