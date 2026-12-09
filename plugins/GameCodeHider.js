@@ -5,7 +5,7 @@
  * @version 0.1.3
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/GameCodeHider.js
  * @webpage https://gimloader.github.io/plugins/GameCodeHider
- * @signature wxGbzsjq0qkO1QJq1MZwiq6P+GEYAxCT2DrJZ4VZsJlbJb8FzKQ4CrqXquLfbZApCwTMnt79DCnvrlJa2mVEBw==
+ * @signature VFnUuyrtp796FmFCzmQvb4r+y55OnGyXqsIoH0Zz1SgFuoo8mWUsu8q3Hd2k3NafKYpkT8uWjdbS5ugF2g2HBw==
  */
 
 // inject-css:plugins/GameCodeHider/src/styles.css
@@ -59,7 +59,7 @@ function CodeWrapper({ children, small, prefix = "" }) {
     });
   };
   const text = hidden ? `${prefix}######` : children.props.children;
-  const eye = /* @__PURE__ */ GL.React.createElement("div", { className: `${small ? "gch-toggle-small" : "gch-toggle"} far ${hidden ? "fa-eye-slash" : "fa-eye"}`, onClick: toggleHidden });
+  const eye = /* @__PURE__ */ api.React.createElement("div", { className: `${small ? "gch-toggle-small" : "gch-toggle"} far ${hidden ? "fa-eye-slash" : "fa-eye"}`, onClick: toggleHidden });
   const onClick = children.props?.onClick;
   if (onClick) {
     children.props.onClick = (e) => {
@@ -69,18 +69,18 @@ function CodeWrapper({ children, small, prefix = "" }) {
   }
   if (small) {
     return React.cloneElement(children, {
-      children: /* @__PURE__ */ GL.React.createElement("div", { className: "gch-wrap-small" }, text, eye)
+      children: /* @__PURE__ */ api.React.createElement("div", { className: "gch-wrap-small" }, text, eye)
     });
   } else {
     const code = React.cloneElement(children, {
       ...children.props,
       children: text
     });
-    return /* @__PURE__ */ GL.React.createElement("div", { className: "gch-wrap" }, code, eye);
+    return /* @__PURE__ */ api.React.createElement("div", { className: "gch-wrap" }, code, eye);
   }
 }
 var createWrapper = api.rewriter.createShared("createWrapper", (Element, small, prefix) => {
-  return (props) => /* @__PURE__ */ GL.React.createElement(CodeWrapper, { small, prefix }, /* @__PURE__ */ GL.React.createElement(Element, { ...props }));
+  return (props) => /* @__PURE__ */ api.React.createElement(CodeWrapper, { small, prefix }, /* @__PURE__ */ api.React.createElement(Element, { ...props }));
 });
 
 // plugins/GameCodeHider/src/index.ts

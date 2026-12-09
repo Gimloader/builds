@@ -6,7 +6,7 @@
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/CustomUI.js
  * @webpage https://gimloader.github.io/plugins/CustomUI
  * @hasSettings true
- * @signature M3EyyjlSyMp0DrNIiPGwDpZcm2iV6IdA9AnH7D4hazAyuFSzY4shw0RNcpHWm8mPEEWo480TYHw25nEjcYkIDg==
+ * @signature Wf6r4wDC2u6+U+rE29RsfkOpbi2/37HiruM/NJFDlWE0So6ijNj7zMqchNNxykMM531jNzzgBDk8Q3UAe8OqDQ==
  */
 
 // inject-css:plugins/CustomUI/src/styles.css
@@ -504,7 +504,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
   React.useEffect(() => {
     onChange(theme);
   }, [theme]);
-  return /* @__PURE__ */ GL.React.createElement("div", { className: "themeCreator" }, /* @__PURE__ */ GL.React.createElement("div", { className: "pickers" }, /* @__PURE__ */ GL.React.createElement("div", null, "Theme Name"), /* @__PURE__ */ GL.React.createElement("div", { className: "themeNameWrap" }, /* @__PURE__ */ GL.React.createElement(
+  return /* @__PURE__ */ api.React.createElement("div", { className: "themeCreator" }, /* @__PURE__ */ api.React.createElement("div", { className: "pickers" }, /* @__PURE__ */ api.React.createElement("div", null, "Theme Name"), /* @__PURE__ */ api.React.createElement("div", { className: "themeNameWrap" }, /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "text",
@@ -515,7 +515,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Question Background"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Question Background"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -525,7 +525,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Question Text"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Question Text"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -535,7 +535,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Option 1 Background"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Option 1 Background"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -545,7 +545,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Option 1 Text"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Option 1 Text"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -555,7 +555,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Option 2 Background"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Option 2 Background"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -565,7 +565,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Option 2 Text"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Option 2 Text"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -575,7 +575,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Option 3 Background"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Option 3 Background"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -585,7 +585,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Option 3 Text"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Option 3 Text"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -595,7 +595,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Option 4 Background"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Option 4 Background"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -605,7 +605,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement("div", null, "Option 4 Text"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement("div", null, "Option 4 Text"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "color",
@@ -615,7 +615,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
         setTheme({ ...theme });
       }
     }
-  ))), /* @__PURE__ */ GL.React.createElement("div", { className: "fullPreview" }, /* @__PURE__ */ GL.React.createElement(
+  ))), /* @__PURE__ */ api.React.createElement("div", { className: "fullPreview" }, /* @__PURE__ */ api.React.createElement(
     "div",
     {
       className: "question",
@@ -625,7 +625,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
       }
     },
     "Question text"
-  ), /* @__PURE__ */ GL.React.createElement("div", { className: "answers" }, /* @__PURE__ */ GL.React.createElement(
+  ), /* @__PURE__ */ api.React.createElement("div", { className: "answers" }, /* @__PURE__ */ api.React.createElement(
     "div",
     {
       style: {
@@ -634,7 +634,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
       }
     },
     "Option 1"
-  ), /* @__PURE__ */ GL.React.createElement(
+  ), /* @__PURE__ */ api.React.createElement(
     "div",
     {
       style: {
@@ -643,7 +643,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
       }
     },
     "Option 2"
-  ), /* @__PURE__ */ GL.React.createElement(
+  ), /* @__PURE__ */ api.React.createElement(
     "div",
     {
       style: {
@@ -652,7 +652,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
       }
     },
     "Option 3"
-  ), /* @__PURE__ */ GL.React.createElement(
+  ), /* @__PURE__ */ api.React.createElement(
     "div",
     {
       style: {
@@ -667,7 +667,7 @@ function ThemeCreator({ defaultTheme, onChange }) {
 // plugins/CustomUI/src/ui/themePreview.tsx
 function ThemePreview(props) {
   const { theme } = props;
-  return /* @__PURE__ */ GL.React.createElement(
+  return /* @__PURE__ */ api.React.createElement(
     "div",
     {
       style: {
@@ -678,7 +678,7 @@ function ThemePreview(props) {
       onClick: props.onClick
     },
     props.text ? props.text : theme.name,
-    /* @__PURE__ */ GL.React.createElement("div", null, /* @__PURE__ */ GL.React.createElement(
+    /* @__PURE__ */ api.React.createElement("div", null, /* @__PURE__ */ api.React.createElement(
       "div",
       {
         style: {
@@ -686,7 +686,7 @@ function ThemePreview(props) {
           color: theme.palette[0].text
         }
       }
-    ), /* @__PURE__ */ GL.React.createElement(
+    ), /* @__PURE__ */ api.React.createElement(
       "div",
       {
         style: {
@@ -694,7 +694,7 @@ function ThemePreview(props) {
           color: theme.palette[1].text
         }
       }
-    ), /* @__PURE__ */ GL.React.createElement(
+    ), /* @__PURE__ */ api.React.createElement(
       "div",
       {
         style: {
@@ -702,7 +702,7 @@ function ThemePreview(props) {
           color: theme.palette[2].text
         }
       }
-    ), /* @__PURE__ */ GL.React.createElement(
+    ), /* @__PURE__ */ api.React.createElement(
       "div",
       {
         style: {
@@ -737,7 +737,7 @@ function ThemePicker(props) {
   const openThemeCreator = (editingIndex) => {
     const defaultTheme = editingIndex !== void 0 ? customThemes[editingIndex] : void 0;
     let creatingTheme;
-    api.UI.showModal(/* @__PURE__ */ GL.React.createElement(ThemeCreator, { defaultTheme, onChange: (theme) => creatingTheme = theme }), {
+    api.UI.showModal(/* @__PURE__ */ api.React.createElement(ThemeCreator, { defaultTheme, onChange: (theme) => creatingTheme = theme }), {
       id: "ThemeCreator",
       title: "Create New Theme",
       closeOnBackgroundClick: false,
@@ -773,7 +773,7 @@ function ThemePicker(props) {
     newThemes.splice(index, 1);
     setCustomThemes(newThemes);
   };
-  return /* @__PURE__ */ GL.React.createElement("div", { className: "themePicker" }, /* @__PURE__ */ GL.React.createElement("h1", null, "Custom Themes"), /* @__PURE__ */ GL.React.createElement("div", { className: "previews" }, customThemes.map((theme, i) => /* @__PURE__ */ GL.React.createElement("div", { className: "customTheme" }, /* @__PURE__ */ GL.React.createElement("div", { className: "delete", onClick: () => deleteTheme(i) }, "\u{1F5D1}"), /* @__PURE__ */ GL.React.createElement("div", { className: "edit", onClick: () => openThemeCreator(i) }, "\u270E"), /* @__PURE__ */ GL.React.createElement(
+  return /* @__PURE__ */ api.React.createElement("div", { className: "themePicker" }, /* @__PURE__ */ api.React.createElement("h1", null, "Custom Themes"), /* @__PURE__ */ api.React.createElement("div", { className: "previews" }, customThemes.map((theme, i) => /* @__PURE__ */ api.React.createElement("div", { className: "customTheme" }, /* @__PURE__ */ api.React.createElement("div", { className: "delete", onClick: () => deleteTheme(i) }, "\u{1F5D1}"), /* @__PURE__ */ api.React.createElement("div", { className: "edit", onClick: () => openThemeCreator(i) }, "\u270E"), /* @__PURE__ */ api.React.createElement(
     "div",
     {
       className: "customThemePreview",
@@ -781,7 +781,7 @@ function ThemePicker(props) {
         border: theme === activeTheme ? `4px solid ${getBorderColor(theme)}` : "none"
       }
     },
-    /* @__PURE__ */ GL.React.createElement(
+    /* @__PURE__ */ api.React.createElement(
       ThemePreview,
       {
         theme,
@@ -791,14 +791,14 @@ function ThemePicker(props) {
         }
       }
     )
-  ))), /* @__PURE__ */ GL.React.createElement("button", { className: "addCustomTheme", onClick: () => openThemeCreator() }, "Create New Theme")), /* @__PURE__ */ GL.React.createElement("h1", null, "Default Themes"), /* @__PURE__ */ GL.React.createElement("div", { className: "previews" }, defaultThemes_default.map((theme, i) => /* @__PURE__ */ GL.React.createElement(
+  ))), /* @__PURE__ */ api.React.createElement("button", { className: "addCustomTheme", onClick: () => openThemeCreator() }, "Create New Theme")), /* @__PURE__ */ api.React.createElement("h1", null, "Default Themes"), /* @__PURE__ */ api.React.createElement("div", { className: "previews" }, defaultThemes_default.map((theme, i) => /* @__PURE__ */ api.React.createElement(
     "div",
     {
       style: {
         border: theme === activeTheme ? `4px solid ${getBorderColor(theme)}` : "none"
       }
     },
-    /* @__PURE__ */ GL.React.createElement(
+    /* @__PURE__ */ api.React.createElement(
       ThemePreview,
       {
         theme,
@@ -833,7 +833,7 @@ function UI({ uiChanger: uiChanger2, onConfirm }) {
   });
   const openThemePicker = () => {
     api.UI.showModal(
-      /* @__PURE__ */ GL.React.createElement(
+      /* @__PURE__ */ api.React.createElement(
         ThemePicker,
         {
           themeType,
@@ -857,7 +857,7 @@ function UI({ uiChanger: uiChanger2, onConfirm }) {
       }
     );
   };
-  return /* @__PURE__ */ GL.React.createElement("div", { className: "cui-settings" }, /* @__PURE__ */ GL.React.createElement("div", { className: "row" }, /* @__PURE__ */ GL.React.createElement("div", null, "Auto Hide Top Bar"), /* @__PURE__ */ GL.React.createElement(
+  return /* @__PURE__ */ api.React.createElement("div", { className: "cui-settings" }, /* @__PURE__ */ api.React.createElement("div", { className: "row" }, /* @__PURE__ */ api.React.createElement("div", null, "Auto Hide Top Bar"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "checkbox",
@@ -866,7 +866,7 @@ function UI({ uiChanger: uiChanger2, onConfirm }) {
         setHideTopBar(e.target.checked);
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", { className: "row" }, /* @__PURE__ */ GL.React.createElement("div", null, "Question Panel Opacity"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", { className: "row" }, /* @__PURE__ */ api.React.createElement("div", null, "Question Panel Opacity"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "range",
@@ -878,7 +878,7 @@ function UI({ uiChanger: uiChanger2, onConfirm }) {
         setQuestionOpacity(parseFloat(e.target.value));
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement("div", { className: "row" }, /* @__PURE__ */ GL.React.createElement("div", null, "Use Custom Theme"), /* @__PURE__ */ GL.React.createElement(
+  )), /* @__PURE__ */ api.React.createElement("div", { className: "row" }, /* @__PURE__ */ api.React.createElement("div", null, "Use Custom Theme"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "checkbox",
@@ -887,7 +887,7 @@ function UI({ uiChanger: uiChanger2, onConfirm }) {
         setUseCustomTheme(e.target.checked);
       }
     }
-  )), /* @__PURE__ */ GL.React.createElement(ThemePreview, { theme: activeTheme, onClick: openThemePicker, text: `Current theme: ${activeTheme.name} \u270E` }));
+  )), /* @__PURE__ */ api.React.createElement(ThemePreview, { theme: activeTheme, onClick: openThemePicker, text: `Current theme: ${activeTheme.name} \u270E` }));
 }
 
 // plugins/CustomUI/src/uiChanger.ts

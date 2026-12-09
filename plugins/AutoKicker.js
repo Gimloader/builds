@@ -5,7 +5,7 @@
  * @version 0.3.1
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/AutoKicker.js
  * @webpage https://gimloader.github.io/plugins/AutoKicker
- * @signature +1+tgunc0CmP9v3XpR1R3RgGXjon9erLhxwolVVJ9ASPJJZoBxoL7pZhNxBG11GD3O8cyBKFdpRUejtc/kd+Dg==
+ * @signature YjUZ0T3hsmDDD3lvuCM3xI8I9qn/cY9Pjs10TWWcrdnnxBMcOQouUMbBYwwAhPnONnQ566SQyvrDplVRUmpHBQ==
  */
 
 // inject-css:plugins/AutoKicker/src/styles.css
@@ -403,7 +403,7 @@ function UI({ autoKicker: autoKicker2 }) {
   const [kickIdle, setKickIdle] = React.useState(autoKicker2.kickIdle);
   const [kickIdleDelay, setKickIdleDelay] = React.useState(autoKicker2.idleDelay);
   const [blacklist, setBlacklist] = React.useState(autoKicker2.blacklist);
-  return /* @__PURE__ */ GL.React.createElement("div", { className: "root" }, /* @__PURE__ */ GL.React.createElement("div", { className: "checkboxes" }, /* @__PURE__ */ GL.React.createElement("label", null, "Kick duplicates"), /* @__PURE__ */ GL.React.createElement(
+  return /* @__PURE__ */ api.React.createElement("div", { className: "root" }, /* @__PURE__ */ api.React.createElement("div", { className: "checkboxes" }, /* @__PURE__ */ api.React.createElement("label", null, "Kick duplicates"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "checkbox",
@@ -416,7 +416,7 @@ function UI({ autoKicker: autoKicker2 }) {
       },
       onKeyDown: (e) => e.preventDefault()
     }
-  ), /* @__PURE__ */ GL.React.createElement("label", null, "Kick skinless"), /* @__PURE__ */ GL.React.createElement(
+  ), /* @__PURE__ */ api.React.createElement("label", null, "Kick skinless"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "checkbox",
@@ -429,7 +429,7 @@ function UI({ autoKicker: autoKicker2 }) {
       },
       onKeyDown: (e) => e.preventDefault()
     }
-  ), /* @__PURE__ */ GL.React.createElement("label", null, "Kick blank"), /* @__PURE__ */ GL.React.createElement(
+  ), /* @__PURE__ */ api.React.createElement("label", null, "Kick blank"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "checkbox",
@@ -442,7 +442,7 @@ function UI({ autoKicker: autoKicker2 }) {
       },
       onKeyDown: (e) => e.preventDefault()
     }
-  ), /* @__PURE__ */ GL.React.createElement("label", null, "Kick idle"), /* @__PURE__ */ GL.React.createElement(
+  ), /* @__PURE__ */ api.React.createElement("label", null, "Kick idle"), /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "checkbox",
@@ -454,7 +454,7 @@ function UI({ autoKicker: autoKicker2 }) {
       },
       onKeyDown: (e) => e.preventDefault()
     }
-  )), kickIdle && /* @__PURE__ */ GL.React.createElement("div", { className: "idleDelaySlider" }, /* @__PURE__ */ GL.React.createElement(
+  )), kickIdle && /* @__PURE__ */ api.React.createElement("div", { className: "idleDelaySlider" }, /* @__PURE__ */ api.React.createElement(
     "input",
     {
       type: "range",
@@ -472,8 +472,8 @@ function UI({ autoKicker: autoKicker2 }) {
         autoKicker2.saveSettings();
       }
     }
-  ), /* @__PURE__ */ GL.React.createElement("label", null, kickIdleDelay, "ms")), /* @__PURE__ */ GL.React.createElement("h2", null, "Blacklist"), /* @__PURE__ */ GL.React.createElement("div", { className: "blacklist" }, blacklist.map((entry) => {
-    return /* @__PURE__ */ GL.React.createElement("button", { className: "rule", key: entry.name }, /* @__PURE__ */ GL.React.createElement("div", { className: "name" }, entry.name), /* @__PURE__ */ GL.React.createElement(
+  ), /* @__PURE__ */ api.React.createElement("label", null, kickIdleDelay, "ms")), /* @__PURE__ */ api.React.createElement("h2", null, "Blacklist"), /* @__PURE__ */ api.React.createElement("div", { className: "blacklist" }, blacklist.map((entry) => {
+    return /* @__PURE__ */ api.React.createElement("button", { className: "rule", key: entry.name }, /* @__PURE__ */ api.React.createElement("div", { className: "name" }, entry.name), /* @__PURE__ */ api.React.createElement(
       "button",
       {
         className: "exact",
@@ -485,7 +485,7 @@ function UI({ autoKicker: autoKicker2 }) {
         }
       },
       entry.exact ? "Exact" : "Contains"
-    ), /* @__PURE__ */ GL.React.createElement(
+    ), /* @__PURE__ */ api.React.createElement(
       "button",
       {
         className: "delete",
@@ -497,7 +497,7 @@ function UI({ autoKicker: autoKicker2 }) {
       },
       "\u{1F5D1}"
     ));
-  }), /* @__PURE__ */ GL.React.createElement(
+  }), /* @__PURE__ */ api.React.createElement(
     "button",
     {
       className: "add",

@@ -6,7 +6,7 @@
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/GamemodeLinks.js
  * @webpage https://gimloader.github.io/plugins/GamemodeLinks
  * @hasSettings true
- * @signature SrttcOWx/0smciOIgnhuTUT7/TMlZEfAfKD3TDzss1XhY1mqaM+GuDHtQxc7f56PkvGfoTJFv/8MlL9xn3zkCA==
+ * @signature syMqUgdNzROelddxdXwpKFjlmdTZ4F6T6xSO/fD5eLYGDjZrk03i9nXPdb/C/55kprB/xOYe3kWYQEajaUO1AA==
  */
 
 // plugins/GamemodeLinks/src/makeGame.ts
@@ -95,7 +95,7 @@ async function makeGame(id2, entries) {
 
 // plugins/GamemodeLinks/src/LoadingScreen.tsx
 function LoadingScreen() {
-  return /* @__PURE__ */ GL.React.createElement("div", { style: { display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "250px" } }, /* @__PURE__ */ GL.React.createElement("h2", { style: { fontSize: "2rem", fontWeight: "bold" } }, "GamemodeLinks: Loading Game"), /* @__PURE__ */ GL.React.createElement("p", { style: { fontSize: "1.2rem", marginTop: "1rem" } }, "This should only take a moment..."));
+  return /* @__PURE__ */ api.React.createElement("div", { style: { display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", height: "250px" } }, /* @__PURE__ */ api.React.createElement("h2", { style: { fontSize: "2rem", fontWeight: "bold" } }, "GamemodeLinks: Loading Game"), /* @__PURE__ */ api.React.createElement("p", { style: { fontSize: "1.2rem", marginTop: "1rem" } }, "This should only take a moment..."));
 }
 
 // plugins/GamemodeLinks/src/index.ts
