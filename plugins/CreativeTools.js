@@ -2,15 +2,16 @@
  * @name CreativeTools
  * @description Adds various quality of life improvements to the Creative editor
  * @author Gimloader Official
- * @version 0.9.0
+ * @version 0.9.1
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/CreativeTools.js
  * @webpage https://gimloader.github.io/plugins/CreativeTools
  * @reloadRequired ingame
  * @gamemode creative
+ * @changelog [0.9.1] Fixed device visibility button missing without removing permissions
  * @changelog [0.9.0] Added option to duplicate custom shapes
  * @changelog [0.8.2] Fixed hidden devices being selectable
  * @changelog [0.8.1] Added option to hide certain types of devices
- * @signature 5duhd1ULrizcM4651ArMLGNKiDCyzJj7z0WEtrHSZSEh+HHH5BOQzeUIXhdr4AZhmAUET2M+bWjI6Nnw7iwuAA==
+ * @signature aZuTIH7k7vdqEQ+ThmrEIJcq4bw9We0H6luuGMsiGshHkdPLqUHHbs1JeeIcieikQ2XQsr8FbVZt3hPIOBTUAQ==
  */
 
 // inject-css:plugins/CreativeTools/src/styles.css
@@ -620,22 +621,30 @@ var hideState = Object.assign({
   belowHidden: false,
   hiddenDevices: []
 }, api.storage.getValue("hideState", {}));
+var GimkitButton;
+api.rewriter.exposeVar("ActionButton-", {
+  find: /\(\),(\w{1,3})=\w{1,3}=>{let\[/,
+  callback: (component2) => GimkitButton = component2
+});
 api.rewriter.exposeVar("App-", {
   check: "Eraser (Q)",
   find: /: flex-start;\n`,(\w{1,3})=/,
   callback: (component2) => {
     api.patcher.afterReact(component2.type, (_, __, returnVal) => {
       try {
-        const buttons = returnVal.props.children[0].props.children[0].props.children.props.children;
-        const newButton = api.React.cloneElement(buttons[1]);
-        const newIcon = api.React.cloneElement(newButton.props.children);
-        const newIconChild = api.React.cloneElement(newIcon.props.children);
-        newButton.props.children = newIcon;
-        newIcon.props.children = newIconChild;
-        newIcon.props.tooltip = "Device Visibility";
-        newIcon.props.onClick = showHidingOptions;
-        newIconChild.props.name = "fas fa-eye";
-        buttons.push(newButton);
+        const newButton = api.React.createElement(GimkitButton, {
+          tooltip: "Device Visibility",
+          onClick: showHidingOptions,
+          children: api.React.createElement("i", {
+            className: "fas fa-eye"
+          })
+        });
+        const buttons = returnVal.props.children[0].props.children[0];
+        if (buttons.props.children) {
+          buttons.props.children.props.children.push(newButton);
+        } else {
+          buttons.props.children = [newButton];
+        }
       } catch (e) {
         api.logger.error(e);
       }
