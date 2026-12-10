@@ -2,19 +2,20 @@
  * @name MapData
  * @description Allows plugins to store and retrieve data from a creative map
  * @author Gimloader Official
- * @version 1.0.1
+ * @version 2.0.0
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/libraries/MapData.js
  * @webpage https://gimloader.github.io/libraries/MapData
  * @gamemode 2d
+ * @changelog [2.0.0] Redid how state is handled
  * @isLibrary true
- * @signature 1mhrGj8AYfNaLAwthl3BCK+ftgo0trv8HCEh9yHtoy1aqsDSPubTNHiFTVhwMXRXb3GC4hiRuBoilD0czsQ4AQ==
+ * @signature 0hbzqqufXjoiz6qvX9dwW+rfAbTK6TRSNoFHcd0zCwj7GoEPKW9j7FWgwV4hPJ+ARBDicLurpG6/Vw4HSz7pBw==
  */
 
 // libraries/MapData/src/index.ts
 var deviceId = "GimloaderMapDataStore";
 var listeners = {};
 var state = {};
-var initialStateLoaded = false;
+var stateReady = false;
 var gridId = null;
 var gridIdReadyRes;
 var gridIdReady = new Promise((res) => gridIdReadyRes = res);
@@ -56,6 +57,7 @@ api.net.onLoad(() => {
       stopListen = grid.listen("json", onJsonChange);
     }, false);
   });
+  stateReady = true;
   api.onStop(stopDeviceRemove, stopDeviceAdd, () => stopItemsRemove?.(), () => stopItemsAdd?.(), () => stopListen?.());
 });
 function getEarliestGridId() {
@@ -71,22 +73,22 @@ function getEarliestGridId() {
   }
   return earliestGridId;
 }
-var createdGrid = false;
 function onJsonChange(json) {
   if (!json) return;
   try {
     const parsed = JSON.parse(json);
     const jsonState = parsed?.blocks?.blocks?.[0]?.state;
     if (!jsonState) return;
-    if (initialStateLoaded || createdGrid) {
+    const oldState = state;
+    state = jsonState;
+    if (stateReady) {
       for (const id in listeners) {
         for (const key in listeners[id]) {
-          if (JSON.stringify(state[id]?.[key]) === JSON.stringify(jsonState[id]?.[key])) continue;
-          for (const listener of listeners[id][key]) listener.callback(jsonState[id]?.[key]);
+          if (JSON.stringify(oldState[id]?.[key]) === JSON.stringify(state[id]?.[key])) continue;
+          for (const listener of listeners[id][key]) listener.callback(state[id]?.[key]);
         }
       }
     } else {
-      initialStateLoaded = true;
       for (const id in listeners) {
         for (const key in listeners[id]) {
           for (const listener of listeners[id][key]) {
@@ -95,46 +97,59 @@ function onJsonChange(json) {
         }
       }
     }
-    state = jsonState;
   } catch {
-    api.logger.error("Failed to code grid JSON:", json);
+    api.logger.error("Failed to parse code grid JSON:", json);
   }
 }
 var MapData = class {
   #id;
-  constructor(id) {
+  #defaultState;
+  state;
+  constructor(id, defaultState) {
     this.#id = id;
+    this.#defaultState = defaultState;
+    this.state = new Proxy({}, {
+      get: (_, key) => this.getValue(key),
+      set: (_, key, value) => {
+        this.setValue(key, value);
+        return true;
+      }
+    });
   }
-  get initialized() {
-    return initialStateLoaded;
+  get ready() {
+    return stateReady;
   }
   get canUpdate() {
     const permissions = api.stores.characters.characters.get(api.stores.network.authId)?.permissions;
     if (!permissions) return false;
     return permissions.adding && permissions.manageCodeGrids;
   }
-  getValue(key, defaultValue) {
-    return state[this.#id]?.[key] ?? defaultValue;
+  getValue(key) {
+    if (!stateReady) throw new Error("Not in map yet");
+    if (state[this.#id] === void 0) return this.#defaultState[key];
+    return state[this.#id]?.[key];
   }
   setValue(key, value) {
+    if (!stateReady) throw new Error("Not in map yet");
     if (!this.canUpdate) throw new Error("Missing permissions to set value");
     state[this.#id] ??= {};
     state[this.#id][key] = value;
+    const keyListeners = listeners[this.#id]?.[key];
+    if (keyListeners) {
+      for (const listener of keyListeners) {
+        if (!listener.local) return;
+        listener.callback(value);
+      }
+    }
     updateData();
   }
-  deleteValue(key) {
-    if (!this.canUpdate) throw new Error("Missing permissions to delete value");
-    if (!state[this.#id]) return;
-    delete state[this.#id][key];
-    updateData();
-  }
-  listen(key, callback, initial) {
+  listen(key, callback, options = {}) {
     listeners[this.#id] ??= {};
     listeners[this.#id][key] ??= [];
-    const listener = { callback, initial };
+    const listener = { callback, ...options };
     listeners[this.#id][key].push(listener);
-    if (initial && initialStateLoaded) {
-      callback(state[this.#id]?.[key]);
+    if (options.initial && stateReady) {
+      callback(this.getValue(key));
     }
     return () => {
       const index = listeners[this.#id]?.[key]?.indexOf(listener);
@@ -150,7 +165,6 @@ async function updateData() {
   if (updating) return;
   updating = true;
   if (!gridId) {
-    createdGrid = true;
     confirmDeviceCreated();
     api.net.colyseus.send("CREATE_CODE_GRID", {
       deviceId,

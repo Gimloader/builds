@@ -2,11 +2,12 @@
  * @name CustomMusic
  * @description Allows creative maps to use custom music
  * @author Gimloader Official
- * @version 1.0.0
+ * @version 1.1.0
  * @downloadUrl https://raw.githubusercontent.com/Gimloader/builds/main/plugins/CustomMusic.js
  * @webpage https://gimloader.github.io/plugins/CustomMusic
  * @needsLib MapData | https://raw.githubusercontent.com/Gimloader/builds/main/libraries/MapData.js
- * @signature yj+R3DEeNXyDh6mjVh1lbfoI5lLWsi/uXdmnVM6raSwbBrlBnNfh8fc5+gIKCbv3cuYKe3EwddFqmR9Cp2QwCg==
+ * @changelog [1.1.0] Updated for new MapData version
+ * @signature NFTocCPjI9k2NB0q4qheYLnoP+83OZ/m06dfDstFWcO9FylDchHHh3if1aczFqxcQtmptYm5CmPc8Wbkvd5uDw==
  */
 
 // inject-css:plugins/CustomMusic/src/styles.css
@@ -35,23 +36,21 @@ api.UI.addStyles(`.use-custom-music {
 
 // plugins/CustomMusic/src/index.tsx
 var MapData = api.lib("MapData");
-var mapData = new MapData("CustomMusic");
+var mapData = new MapData("CustomMusic", {
+  musicUrl: "",
+  useCustomMusic: false
+});
 var urlUpdateListeners = /* @__PURE__ */ new Set();
-var customUrl = "";
-var useCustomMusic = false;
-mapData.listen("musicUrl", (url) => {
-  customUrl = url ?? "";
+var fireListeners = () => {
   for (const listener of urlUpdateListeners) listener();
-}, true);
-mapData.listen("useCustomMusic", (use) => {
-  useCustomMusic = use ?? false;
-  for (const listener of urlUpdateListeners) listener();
-}, true);
+};
+mapData.listen("musicUrl", fireListeners, { local: true });
+mapData.listen("useCustomMusic", fireListeners, { local: true });
 api.rewriter.swapVar("MapOptionsDevice-", {
   find: /}\({}\),(\w{1,3})=/,
   callback: (getMusicUrl) => {
     return function() {
-      if (useCustomMusic && customUrl) return customUrl;
+      if (mapData.state.useCustomMusic && mapData.state.musicUrl) return mapData.state.musicUrl;
       return getMusicUrl.apply(this, arguments);
     };
   }
@@ -80,12 +79,8 @@ function MusicSettingWrapper() {
   return /* @__PURE__ */ api.React.createElement(api.React.Fragment, null, /* @__PURE__ */ api.React.createElement("div", { className: "use-custom-music" }, /* @__PURE__ */ api.React.createElement(
     GimkitSwitch,
     {
-      checked: useCustomMusic,
-      onChange: (checked) => {
-        useCustomMusic = checked;
-        mapData.setValue("useCustomMusic", useCustomMusic);
-        for (const listener of urlUpdateListeners) listener();
-      }
+      checked: mapData.state.useCustomMusic,
+      onChange: (checked) => mapData.state.useCustomMusic = checked
     }
   ), "Use custom music URL"), /* @__PURE__ */ api.React.createElement(
     "input",
@@ -93,12 +88,8 @@ function MusicSettingWrapper() {
       type: "text",
       className: "custom-music-url",
       placeholder: "Custom music URL",
-      value: customUrl,
-      onChange: (e) => {
-        customUrl = e.target.value;
-        mapData.setValue("musicUrl", customUrl);
-        for (const listener of urlUpdateListeners) listener();
-      }
+      value: mapData.state.musicUrl,
+      onChange: (e) => mapData.state.musicUrl = e.target.value
     }
   ));
 }
